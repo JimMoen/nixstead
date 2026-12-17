@@ -33,6 +33,12 @@
   boot.extraModulePackages = [ ];
   boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
 
+  # Avoid Coffee Lake idle/PSR/DC5 hard lockups (Ubuntu #2174549).
+  boot.kernelParams = [
+    "i915.enable_psr=0"
+    "intel_idle.max_cstate=4"
+  ];
+
   hardware.cpu.intel.updateMicrocode = lib.mkDefault true;
   hardware.enableRedistributableFirmware = true;
   hardware.graphics.enable = true;
