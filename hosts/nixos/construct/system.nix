@@ -121,7 +121,10 @@ in
       invesgate.home.ssh.keyPath = "/run/secrets/git-private-key";
       invesgate.home.ssh.privateConfigFile = ../../../secrets/data/ssh-construct.sops.yaml;
       invesgate.home.yazi.enable = true;
-      invesgate.home.zsh.enable = true;
+      invesgate.home.zsh = {
+        enable = true;
+        omzTheme = "re5et";
+      };
 
       home.sessionVariables.SCCACHE_CACHE_SIZE = lib.mkForce "20G";
     };

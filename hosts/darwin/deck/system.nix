@@ -59,7 +59,10 @@
       mise.enable = true;
       editor.enable = true;
       rex.enable = true;
-      zsh.enable = true;
+      zsh = {
+        enable = true;
+        omzTheme = "amuse";
+      };
       kitty.enable = true;
       karabiner.enable = true;
       git = {
