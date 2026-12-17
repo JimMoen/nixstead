@@ -52,6 +52,9 @@ let
     # Codex is covered by the pinned revision. Give it a dedicated overlay
     # again only if upstream starts lagging behind releases.
     "codex"
+
+    # The release branch predates Linux 7.3.9, which both NixOS hosts run.
+    "linuxPackages_latest"
   ];
 in
 lib.genAttrs packageNames (name: unstablePkgs.${name})

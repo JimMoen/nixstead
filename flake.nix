@@ -9,7 +9,7 @@
 
     # Selected packages that need newer releases than the platform branches.
     # Only the allow-list in overlays/20-unstable-packages crosses over.
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/9771ab72a8877d75c139a89fc92641d7df138e59";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/dab4bb3309c761dbe4c8fec6626053983fe8159c";
 
     oh-my-zsh = {
       url = "github:ohmyzsh/ohmyzsh";
