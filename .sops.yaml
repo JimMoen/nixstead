@@ -1,0 +1,68 @@
+---
+creation_rules:
+  - path_regex: '^secrets/data/git-blackwall\.sops\.yaml$'
+    key_groups:
+      - age:
+          - age13m725l2ljegzhn9weuafawht6myffe39dauczuvrpxz00gr5hf9sxhjkaf
+          - age1rsh9ld04wenyyxsfqyzl6zkxrkh3pl2qxjgvn67vl73jqxty23pqqzdy6r
+  - path_regex: '^secrets/data/git-construct\.sops\.yaml$'
+    key_groups:
+      - age:
+          - age13m725l2ljegzhn9weuafawht6myffe39dauczuvrpxz00gr5hf9sxhjkaf
+          - age13l3n9kuaqeyp8zapylzcz6gpsxkn7ydq86ph2klacyn7uwaqye9qecutpx
+  - path_regex: '^secrets/data/git-deck\.sops\.yaml$'
+    key_groups:
+      - age:
+          - age13m725l2ljegzhn9weuafawht6myffe39dauczuvrpxz00gr5hf9sxhjkaf
+  - path_regex: '^secrets/data/git\.sops\.yaml$'
+    key_groups:
+      - age:
+          - age13m725l2ljegzhn9weuafawht6myffe39dauczuvrpxz00gr5hf9sxhjkaf
+          - age13l3n9kuaqeyp8zapylzcz6gpsxkn7ydq86ph2klacyn7uwaqye9qecutpx
+          - age1rsh9ld04wenyyxsfqyzl6zkxrkh3pl2qxjgvn67vl73jqxty23pqqzdy6r
+  - path_regex: '^secrets/data/magpie\.sops\.yaml$'
+    key_groups:
+      - age:
+          - age13m725l2ljegzhn9weuafawht6myffe39dauczuvrpxz00gr5hf9sxhjkaf
+          - age13l3n9kuaqeyp8zapylzcz6gpsxkn7ydq86ph2klacyn7uwaqye9qecutpx
+          - age1rsh9ld04wenyyxsfqyzl6zkxrkh3pl2qxjgvn67vl73jqxty23pqqzdy6r
+  - path_regex: '^secrets/data/ssh-blackwall\.sops\.yaml$'
+    key_groups:
+      - age:
+          - age13m725l2ljegzhn9weuafawht6myffe39dauczuvrpxz00gr5hf9sxhjkaf
+          - age1rsh9ld04wenyyxsfqyzl6zkxrkh3pl2qxjgvn67vl73jqxty23pqqzdy6r
+  - path_regex: '^secrets/data/ssh-construct\.sops\.yaml$'
+    key_groups:
+      - age:
+          - age13m725l2ljegzhn9weuafawht6myffe39dauczuvrpxz00gr5hf9sxhjkaf
+          - age13l3n9kuaqeyp8zapylzcz6gpsxkn7ydq86ph2klacyn7uwaqye9qecutpx
+  - path_regex: '^secrets/data/ssh-deck\.sops\.yaml$'
+    key_groups:
+      - age:
+          - age13m725l2ljegzhn9weuafawht6myffe39dauczuvrpxz00gr5hf9sxhjkaf
+  - path_regex: '^secrets/data/ssh\.sops\.yaml$'
+    key_groups:
+      - age:
+          - age13m725l2ljegzhn9weuafawht6myffe39dauczuvrpxz00gr5hf9sxhjkaf
+          - age13l3n9kuaqeyp8zapylzcz6gpsxkn7ydq86ph2klacyn7uwaqye9qecutpx
+          - age1rsh9ld04wenyyxsfqyzl6zkxrkh3pl2qxjgvn67vl73jqxty23pqqzdy6r
+  - path_regex: '^secrets/data/tailscale\.sops\.yaml$'
+    key_groups:
+      - age:
+          - age13m725l2ljegzhn9weuafawht6myffe39dauczuvrpxz00gr5hf9sxhjkaf
+          - age13l3n9kuaqeyp8zapylzcz6gpsxkn7ydq86ph2klacyn7uwaqye9qecutpx
+          - age1rsh9ld04wenyyxsfqyzl6zkxrkh3pl2qxjgvn67vl73jqxty23pqqzdy6r
+  - path_regex: '^secrets/data/sub-store\.sops\.yaml$'
+    key_groups:
+      - age:
+          - age13m725l2ljegzhn9weuafawht6myffe39dauczuvrpxz00gr5hf9sxhjkaf
+          - age13l3n9kuaqeyp8zapylzcz6gpsxkn7ydq86ph2klacyn7uwaqye9qecutpx
+  - path_regex: '^secrets/data/webdav\.sops\.yaml$'
+    key_groups:
+      - age:
+          - age13m725l2ljegzhn9weuafawht6myffe39dauczuvrpxz00gr5hf9sxhjkaf
+          - age13l3n9kuaqeyp8zapylzcz6gpsxkn7ydq86ph2klacyn7uwaqye9qecutpx
+  - path_regex: '^secrets/data/.*\.sops\.yaml$'
+    key_groups:
+      - age:
+          - age13m725l2ljegzhn9weuafawht6myffe39dauczuvrpxz00gr5hf9sxhjkaf

@@ -1,0 +1,37 @@
+# Build artifacts
+result
+result-*
+
+# Local documentation (kept out of version control on purpose)
+.doc/
+
+# Local migration archive
+.archive/
+
+# Plaintext secret material. Encrypted *.age files remain tracked.
+recovery.age
+secrets/bootstrap/*.key
+secrets/**/*.decrypted
+secrets/**/*.plain
+
+# macOS
+.DS_Store
+
+# Editor
+*.swp
+*~
+.idea/
+.vscode/
+
+# Karabiner's own backups (written into the linked config directory)
+config/karabiner/automatic_backups/
+
+# Archives handed over for migration (Rime config, dotfiles from other
+# machines). Their contents belong in the applications' own directories, not in
+# version control.
+*.zip
+*.tar.gz
+
+# Scratch directories from local debugging sessions. They are not part of the
+# machine configuration.
+.tmp-*/
