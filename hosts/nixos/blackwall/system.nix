@@ -96,6 +96,9 @@ in
       invesgate.home.ssh.privateConfigFile = ../../../secrets/data/ssh-blackwall.sops.yaml;
       invesgate.home.xdg.enable = true;
       invesgate.home.yazi.enable = true;
-      invesgate.home.zsh.enable = true;
+      invesgate.home.zsh = {
+        enable = true;
+        omzTheme = "tjkirch";
+      };
     };
 }

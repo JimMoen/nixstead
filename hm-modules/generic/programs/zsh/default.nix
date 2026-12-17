@@ -68,6 +68,12 @@ in
 {
   options.invesgate.home.zsh = {
     enable = lib.mkEnableOption "zsh";
+
+    omzTheme = lib.mkOption {
+      type = lib.types.str;
+      default = "ys";
+      description = "Oh My Zsh theme loaded for interactive shells.";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -89,7 +95,7 @@ in
           version = inputs.oh-my-zsh.shortRev or old.version;
           src = inputs.oh-my-zsh;
         });
-        theme = "ys";
+        theme = cfg.omzTheme;
         plugins = omzPlugins;
       };
 
