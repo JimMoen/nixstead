@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+cd "$repo_root"
+
+gitlint_bin=$(command -v gitlint || true)
+profile_gitlint="/etc/profiles/per-user/$(/usr/bin/id -un)/bin/gitlint"
+
+# GUI Git clients often start with a minimal PATH.
+if [ -z "$gitlint_bin" ] && [ -x "$profile_gitlint" ]; then
+  gitlint_bin=$profile_gitlint
+fi
+
+if [ -z "$gitlint_bin" ]; then
+  echo "commit-msg: gitlint is not installed; run scripts/switch.sh first" >&2
+  exit 1
+fi
+
+exec "$gitlint_bin" --staged --config "$repo_root/.gitlint" --msg-filename "$1" run-hook

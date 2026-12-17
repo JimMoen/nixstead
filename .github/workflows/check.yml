@@ -1,0 +1,72 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.diff.outputs.matrix }}
+      any: ${{ steps.diff.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CI_HEAD_SHA: ${{ github.sha }}
+        run: scripts/ci-changes.sh
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: DeterminateSystems/nix-installer-action@v23
+      - name: format
+        run: nix fmt -- --ci
+      - name: shellcheck
+        run: |
+          mapfile -t files < <(git ls-files '*.sh' '.githooks/*')
+          if ((${#files[@]} == 0)); then
+            echo "no shell scripts"
+            exit 0
+          fi
+          nix shell --inputs-from . nixpkgs-nixos#shellcheck -c shellcheck --severity=warning "${files[@]}"
+      - name: gitlint
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CI_HEAD_SHA: ${{ github.sha }}
+        run: |
+          args=(--ignore-stdin --config .gitlint)
+          if [[ -n ${CI_BASE_SHA} && ! $CI_BASE_SHA =~ ^0+$ ]]; then
+            args+=(--commits "${CI_BASE_SHA}..${CI_HEAD_SHA}")
+          else
+            args+=(--commit "${CI_HEAD_SHA}")
+          fi
+          nix shell --inputs-from . nixpkgs-nixos#gitlint -c gitlint "${args[@]}"
+      - name: gitleaks
+        run: nix shell --inputs-from . nixpkgs-nixos#gitleaks -c gitleaks dir --no-banner --redact .
+
+  flake-check:
+    needs: changes
+    if: needs.changes.outputs.any == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.changes.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@v23
+      - run: nix build --no-link --print-build-logs ".#checks.${{ matrix.system }}.${{ matrix.check }}"

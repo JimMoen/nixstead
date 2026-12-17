@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+gitleaks_bin=$(command -v gitleaks || true)
+profile_gitleaks="/etc/profiles/per-user/$(/usr/bin/id -un)/bin/gitleaks"
+
+if [[ -z $gitleaks_bin && -x $profile_gitleaks ]]; then
+  gitleaks_bin=$profile_gitleaks
+fi
+
+if [[ -z $gitleaks_bin ]]; then
+  echo "pre-commit: gitleaks is not installed; run scripts/switch.sh first" >&2
+  exit 1
+fi
+
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/nix-config-gitleaks.XXXXXX")
+cleanup() {
+  rm -rf -- "$tmp"
+}
+trap cleanup EXIT
+
+git checkout-index --all --prefix="$tmp/"
+"$gitleaks_bin" dir --no-banner --redact "$tmp"

@@ -1,0 +1,40 @@
+#!/bin/sh
+set -eu
+
+protected_ref=refs/heads/main
+
+is_zero_sha() {
+  case "$1" in
+    *[!0]*) return 1 ;;
+    *) return 0 ;;
+  esac
+}
+
+while read -r _ local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" != "$protected_ref" ]; then
+    continue
+  fi
+
+  if is_zero_sha "$local_sha"; then
+    echo "pre-push: refusing to delete $protected_ref" >&2
+    exit 1
+  fi
+
+  if is_zero_sha "$remote_sha"; then
+    continue
+  fi
+
+  if ! git cat-file -e "${remote_sha}^{commit}" 2>/dev/null; then
+    echo "pre-push: refusing to update $protected_ref" >&2
+    echo "pre-push: remote commit $remote_sha is not available locally; fetch first" >&2
+    exit 1
+  fi
+
+  if ! git merge-base --is-ancestor "$remote_sha" "$local_sha"; then
+    echo "pre-push: refusing non-fast-forward update of $protected_ref" >&2
+    echo "pre-push: force and --force-with-lease pushes to $protected_ref are blocked" >&2
+    exit 1
+  fi
+done
+
+exit 0

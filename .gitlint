@@ -1,0 +1,19 @@
+# Conventional Commits rules for the commit-msg hook.
+[general]
+# Git generates merge titles, so they are exempt from the repository format.
+ignore-merge-commits=true
+
+# Reverts must use the `revert` type explicitly.
+ignore-revert-commits=false
+
+# Bodies are optional; AGENTS.md only requires them when the reason is not obvious.
+ignore=B6
+
+contrib=contrib-title-conventional-commits
+
+[contrib-title-conventional-commits]
+types=build,chore,ci,docs,feat,fix,perf,refactor,revert,style,test
+
+[title-match-regex]
+# Keep the description lower-case at the start and free of a trailing period.
+regex=^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-z0-9][a-z0-9._/-]*\))?!?: [a-z0-9].*[^.\s]$
