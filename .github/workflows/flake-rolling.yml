@@ -1,0 +1,61 @@
+name: flake rolling update
+
+on:
+  schedule:
+    # 02:00 Asia/Shanghai (18:00 UTC the previous day), Sunday through Friday.
+    # Saturday is handled by flake-weekly.
+    - cron: "0 18 * * 0-4,6"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flake-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'JimMoen/nixstead' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check for open weekly update PR
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          open=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main \
+            --head bot/flake-weekly --state open --limit 1 \
+            --json number --jq 'length')
+          if [[ $open -gt 0 ]]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping: weekly update PR is still open."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: steps.guard.outputs.run == 'true'
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+        if: steps.guard.outputs.run == 'true'
+      - uses: DeterminateSystems/update-flake-lock@da03c0f078bc4b2c37ee4f7e072d34bf8f188bb3 # v29
+        if: steps.guard.outputs.run == 'true'
+        with:
+          token: ${{ secrets.FLAKE_BOT_TOKEN || github.token }}
+          base: main
+          branch: bot/flake-rolling
+          inputs: magpie nixpkgs-unstable oh-my-zsh rex
+          commit-msg: "chore(flake): update rolling inputs"
+          pr-title: "chore(flake): update rolling inputs"
+          pr-body: |
+            Automated `nix flake update` for rolling inputs.
+
+            Review and merge manually.

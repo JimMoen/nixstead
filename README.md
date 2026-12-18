@@ -29,4 +29,9 @@ scripts/upgrade.sh --dry-run
 `scripts/switch.sh` builds before activating. Flakes only see tracked files, so
 run `git add` before evaluating new files.
 
+## Flake updates
+
+Scheduled workflows update `flake.lock` through pull requests. Release tags
+and branch versions are updated manually.
+
 See the README in each directory and [`AGENTS.md`](AGENTS.md) for working rules.
