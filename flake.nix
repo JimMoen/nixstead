@@ -4,12 +4,12 @@
   inputs = {
     # Platform package sets stay on their matching release branches. The
     # locked revisions, not the branch names, determine what is built.
-    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.11-darwin";
-    nixpkgs-nixos.url = "github:NixOS/nixpkgs/dd3cfcafd3168dacca0c76edcb40f60247041ade";
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
+    nixpkgs-nixos.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # Selected packages that need newer releases than the platform branches.
     # Only the allow-list in overlays/20-unstable-packages crosses over.
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/dab4bb3309c761dbe4c8fec6626053983fe8159c";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     oh-my-zsh = {
       url = "github:ohmyzsh/ohmyzsh";
@@ -23,12 +23,12 @@
 
     # Home Manager uses the consuming platform's package set on both targets.
     home-manager-darwin = {
-      url = "github:nix-community/home-manager/5c6bfac978daf0f4a5654229381c03e61343229e";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
 
     home-manager-nixos = {
-      url = "github:nix-community/home-manager/945015d13ccc171a2d58cc5dff9c0ed4331549e1";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-nixos";
     };
 
@@ -38,12 +38,12 @@
     };
 
     lanzaboote = {
-      url = "git+https://github.com/nix-community/lanzaboote?rev=c1c5edd31802d181c8aa2c71588995d93425d650";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs-nixos";
     };
 
     magpie = {
-      url = "git+https://github.com/yetone/magpie-releases?rev=469d8789b3e386e573c91746580c380ac95a6700";
+      url = "github:yetone/magpie-releases/main";
       inputs.nixpkgs.follows = "nixpkgs-nixos";
     };
 
