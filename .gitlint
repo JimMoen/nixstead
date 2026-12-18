@@ -9,6 +9,9 @@ ignore-revert-commits=false
 # Bodies are optional; AGENTS.md only requires them when the reason is not obvious.
 ignore=B6
 
+# Match regular expressions anywhere in the target text.
+regex-style-search=true
+
 contrib=contrib-title-conventional-commits
 
 [contrib-title-conventional-commits]
@@ -17,3 +20,8 @@ types=build,chore,ci,docs,feat,fix,perf,refactor,revert,style,test
 [title-match-regex]
 # Keep the description lower-case at the start and free of a trailing period.
 regex=^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-z0-9][a-z0-9._/-]*\))?!?: [a-z0-9].*[^.\s]$
+
+[ignore-by-body]
+# Nix appends flake.lock input revisions with long URLs to bot update commits.
+regex=^Flake lock file updates:$
+ignore=B1,B6
