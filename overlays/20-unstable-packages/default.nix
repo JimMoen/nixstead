@@ -6,8 +6,11 @@
 # do not import nixpkgs-unstable from a host or Home Manager module.
 #
 # Add a package here only when its release-branch version is too old for a
-# concrete use. The unstable package set is evaluated once per host overlay
-# instance, and only the selected attributes are exposed.
+# concrete use. Only leaf packages belong here: overriding a build tool or
+# library makes every dependent resolve to an uncached hybrid derivation when
+# the unstable stdenv differs from the release branch.
+# The unstable package set is evaluated once per host overlay instance, and
+# only the selected attributes are exposed.
 { inputs, lib }:
 final: prev:
 let
@@ -26,29 +29,20 @@ let
     # NixOS headless CLI tools.
     "_7zz"
     "atop"
-    "bc"
     "cabextract"
-    "cpio"
     "delta"
-    "inetutils"
     "inxi"
     "iotop"
-    "jq"
     "lsof"
     "lrzip"
     "lzop"
-    "net-tools"
     "netcat-openbsd"
     "ouch"
-    "shellcheck"
     "trash-cli"
     "ueberzugpp"
     "unar"
     "unrar"
-    "unzip"
-    "wget"
     "yq-go"
-    "zip"
 
     # NixOS network services.
     "metacubexd"
