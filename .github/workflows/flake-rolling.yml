@@ -46,16 +46,24 @@ jobs:
           persist-credentials: false
       - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
         if: steps.guard.outputs.run == 'true'
-      - uses: DeterminateSystems/update-flake-lock@da03c0f078bc4b2c37ee4f7e072d34bf8f188bb3 # v29
+      - name: Update rolling inputs
+        if: steps.guard.outputs.run == 'true'
+        run: nix flake update magpie nixpkgs-unstable oh-my-zsh rex
+      - name: Format updated tree
+        if: steps.guard.outputs.run == 'true'
+        run: nix fmt
+      - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         if: steps.guard.outputs.run == 'true'
         with:
           token: ${{ secrets.FLAKE_BOT_TOKEN || github.token }}
           base: main
           branch: bot/flake-rolling
-          inputs: magpie nixpkgs-unstable oh-my-zsh rex
-          commit-msg: "chore(flake): update rolling inputs"
-          pr-title: "chore(flake): update rolling inputs"
-          pr-body: |
-            Automated `nix flake update` for rolling inputs.
+          delete-branch: true
+          commit-message: "chore(flake): update rolling inputs"
+          author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          committer: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          title: "chore(flake): update rolling inputs"
+          body: |
+            Automated flake update and format for rolling inputs.
 
             Review and merge manually.
