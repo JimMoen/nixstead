@@ -104,11 +104,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797713125,
-        "narHash": "sha256-xCbZJOaP/WRPxYJepOcoREOO/6yzP9BQHjNvykDF9GY=",
+        "lastModified": 1797978096,
+        "narHash": "sha256-0eiIn5Ij45F3WGJHVuOi6iQUuNLoKH/q55gG1kDS4+I=",
         "owner": "yetone",
         "repo": "magpie-releases",
-        "rev": "15e99a3bca478504dab117e6e17fe83bf9ef65ed",
+        "rev": "f1fae42e26d8f260d28cd672cf42977c02232649",
         "type": "github"
       },
       "original": {
@@ -190,11 +190,11 @@
     "oh-my-zsh": {
       "flake": false,
       "locked": {
-        "lastModified": 1797451807,
-        "narHash": "sha256-H6LHXM/Z23gIKhXBca9ujvbDWi9MpbWCRKR6lRiDdBc=",
+        "lastModified": 1797941615,
+        "narHash": "sha256-ZsNIq3t392kEjDcb44YyWn8c0i81nKT+KUOu5CeGWa8=",
         "owner": "ohmyzsh",
         "repo": "ohmyzsh",
-        "rev": "00c141115932577ef6b619e18e9238bf3ffdb283",
+        "rev": "85eb471f60886ff4344dc7ede65b247640ccb287",
         "type": "github"
       },
       "original": {
@@ -232,10 +232,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797627953,
-        "narHash": "sha256-/86O/h8IqboZ6yY7YAqnEbWsnFx9L4wj4vID86+ePfE=",
+        "lastModified": 1797883982,
+        "narHash": "sha256-PMagWZLYoebw1nVbPOkaR0i7EnpnfqS8SmvKY4l23R4=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.1.0-preview.1.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.1.0-preview.2.tar.gz"
       },
       "original": {
         "type": "tarball",
