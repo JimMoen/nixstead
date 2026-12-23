@@ -1,6 +1,7 @@
 # Nixstead
 
-Nix flake for managing my macOS and NixOS device profiles.
+Nix flake for managing my macOS and NixOS device profiles and host infrastructure.
+Guest definitions and workloads are managed separately.
 
 ## Layout
 
