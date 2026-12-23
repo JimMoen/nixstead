@@ -25,6 +25,7 @@ in
 {
   invesgate.system = {
     common.enable = true;
+    flowmq-lab.enable = true;
     ssh.enable = true;
     dev = {
       enable = true;
