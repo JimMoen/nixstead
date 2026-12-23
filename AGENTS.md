@@ -13,6 +13,10 @@ with `invesgate.*` namespaces.
 
 ## Rules
 
+- Limit changes to personal machine configuration and infrastructure services.
+  Keep guest definitions, workloads and work projects outside this repository.
+  Check branch names, commit history and PR text for private project references
+  before publishing.
 - Keep work in English. Keep READMEs brief; longer notes belong in `.doc/`
   (git-ignored, not encrypted).
 - Never commit secrets, decrypted values, SSH private keys, plaintext

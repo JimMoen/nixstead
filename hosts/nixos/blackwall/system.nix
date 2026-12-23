@@ -25,6 +25,10 @@ in
 {
   invesgate.system = {
     common.enable = true;
+    libvirt.enable = true;
+    cockpit.enable = true;
+    k3s.enable = true;
+    headlamp.enable = true;
     ssh.enable = true;
     dev = {
       enable = true;
@@ -70,6 +74,10 @@ in
     # and tailscale0 after the first boot.
     allowedTCPPorts = [ 22 ];
   };
+
+  services.cockpit.allowed-origins = [
+    "https://blackwall.roadrunner-dory.ts.net:${toString config.services.cockpit.port}"
+  ];
 
   services.tailscale.package = pkgs.tailscale;
   services.fwupd.enable = true;
