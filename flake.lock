@@ -104,11 +104,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797978096,
-        "narHash": "sha256-0eiIn5Ij45F3WGJHVuOi6iQUuNLoKH/q55gG1kDS4+I=",
+        "lastModified": 1798151334,
+        "narHash": "sha256-JtL5t8Jwo8878L8JfGPObPjkH83999dsknVdHtmHnoU=",
         "owner": "yetone",
         "repo": "magpie-releases",
-        "rev": "f1fae42e26d8f260d28cd672cf42977c02232649",
+        "rev": "977cc6c03b807160c68a6df429ff64a1efa5d1f9",
         "type": "github"
       },
       "original": {
@@ -232,10 +232,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797883982,
-        "narHash": "sha256-PMagWZLYoebw1nVbPOkaR0i7EnpnfqS8SmvKY4l23R4=",
+        "lastModified": 1798065474,
+        "narHash": "sha256-mJdTPiEArASip9q7YkH3/cNtzQUdn/zAWI/bGW0VjRg=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.1.0-preview.2.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.1.0-preview.4.tar.gz"
       },
       "original": {
         "type": "tarball",
