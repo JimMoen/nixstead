@@ -71,7 +71,6 @@
       # Launchers, monitors, utilities
       "input-source-pro"
       "stats"
-      "cc-switch"
       "adrive"
       "vorssaint"
       "vicinae"
