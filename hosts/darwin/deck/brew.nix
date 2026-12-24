@@ -17,10 +17,12 @@
     # delta remains available to command-line Git users. Motrix's media-merge
     # extension also invokes ffmpeg directly. Mole is the macOS cleanup CLI;
     # nixpkgs' `mole` attribute is an unrelated SSH tunnel tool.
+    # jsonnet: Homebrew tracks newer releases than nixpkgs.
     brews = [
       "git-delta"
       "ffmpeg"
       "mole"
+      "jsonnet"
     ];
 
     masApps = {
