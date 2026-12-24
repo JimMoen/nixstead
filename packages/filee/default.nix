@@ -6,11 +6,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "filee";
-  version = "2.5.0";
+  version = "2.8.0";
 
   src = fetchurl {
     url = "https://github.com/KnifeLemon/Filee/releases/download/v${finalAttrs.version}/Filee-${finalAttrs.version}-osx-arm64.tar.gz";
-    hash = "sha256-KUQmilBHDA4OJiECRAzPpcvq5oP0bHADdYulIyWVK9w=";
+    hash = "sha256-9pqrHhS2VZQmUMxjuvDYCb81Ln83UUUBQMgCCe3mLYE=";
   };
 
   sourceRoot = "Filee-${finalAttrs.version}-osx-arm64";
