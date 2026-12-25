@@ -102,8 +102,6 @@ in
       # Launchers can prepend their own bundled tools to PATH before zsh starts
       # (the Codex CLI does exactly that), which shadows the Nix-managed
       # versions of `rg`, `fd` and friends. Put the Nix profile back in front.
-      # The conventional per-user bin directory follows it for app-managed
-      # commands such as Herdr's `hc`.
       # `typeset -U` keeps PATH unique so nested shells do not grow it.
       envExtra = ''
         # Older terminal sessions can still export the removed installer stub.

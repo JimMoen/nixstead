@@ -29,6 +29,7 @@ in
         mineffect = "genie";
         minimize-to-application = true;
         expose-group-apps = true;
+        tilesize = 49;
       };
 
       menuExtraClock = {
