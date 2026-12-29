@@ -63,22 +63,12 @@
             },
             "devices": [
                 {
-                    "identifiers": {
-                        "is_keyboard": true
-                    },
-                    "ignore_vendor_events": true,
-                    "treat_as_built_in_keyboard": true
-                },
-                {
-                    "identifiers": {
-                        "is_keyboard": true,
-                        "is_pointing_device": true
-                    },
-                    "ignore": false,
+                    "identifiers": { "is_keyboard": true },
                     "ignore_vendor_events": true,
                     "treat_as_built_in_keyboard": true
                 }
             ],
+            "ignore_pointing_device_events_by_default": false,
             "name": "Personal Profile",
             "selected": true,
             "simple_modifications": [

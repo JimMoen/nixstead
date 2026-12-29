@@ -17,8 +17,8 @@ in
         # Finder
         AppleShowAllExtensions = true;
 
-        # Full keyboard access: Tab reaches every control.
-        AppleKeyboardUIMode = 2;
+        # Limit Tab navigation to text fields and lists.
+        AppleKeyboardUIMode = 0;
 
         AppleInterfaceStyleSwitchesAutomatically = true;
       };
