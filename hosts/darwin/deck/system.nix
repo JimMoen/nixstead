@@ -65,6 +65,8 @@
       };
       kitty.enable = true;
       karabiner.enable = true;
+      shortcuts.enable = true;
+      vicinae.enable = true;
       git = {
         enable = true;
         httpProxy = "socks5h://127.0.0.1:7890";
