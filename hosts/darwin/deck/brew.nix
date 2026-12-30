@@ -72,14 +72,13 @@
 
       # Launchers, monitors, utilities
       "input-source-pro"
-      "stats"
       "adrive"
       "vorssaint"
       "vicinae"
+      "macshot"
       "macpacker"
       "status-trio"
       "magpie"
-      "atoll"
       # Storage inspector for macOS System Data.
       "Jarvis322/tap/sysdata"
 
@@ -94,7 +93,6 @@
       "visual-studio-code"
       "obsidian"
       "baidunetdisk"
-      "snapzy"
       "cherry-studio"
       "discord"
       "iina"

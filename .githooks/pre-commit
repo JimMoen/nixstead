@@ -20,4 +20,5 @@ cleanup() {
 trap cleanup EXIT
 
 git checkout-index --all --prefix="$tmp/"
+scripts/check-nl-at-eof.sh "$tmp"
 "$gitleaks_bin" dir --no-banner --redact "$tmp"

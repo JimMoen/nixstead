@@ -1,7 +1,6 @@
 # Karabiner-Elements configuration.
 #
-# This module differs from every other one in the repository: Karabiner
-# rewrites its own config file whenever its GUI is used, and keeps dated copies
+# Karabiner rewrites its own config file when its GUI is used and keeps copies
 # in automatic_backups/. A plain home.file entry would create a read-only
 # symlink into the Nix store and break on the first save.
 #
