@@ -29,6 +29,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Check final newlines
+        run: scripts/check-nl-at-eof.sh
       - uses: DeterminateSystems/nix-installer-action@v23
       - name: format
         run: nix fmt -- --ci
