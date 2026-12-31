@@ -104,11 +104,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798585880,
-        "narHash": "sha256-adXVV0OIBJuB2Y35r9AKnexv3bWe/U2fqXOTqvtuYv4=",
+        "lastModified": 1798756349,
+        "narHash": "sha256-HImQ4aVEr2ob7SZezfMlS9hUmS4VTgdzBjweDmWCX0g=",
         "owner": "yetone",
         "repo": "magpie-releases",
-        "rev": "372a24c8e38c9e280108db63d74eac040ac97b02",
+        "rev": "c9a32d6bc4a7e04f36984343853f2507194c390e",
         "type": "github"
       },
       "original": {
@@ -173,11 +173,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1798465808,
-        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
+        "lastModified": 1798585937,
+        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
         "type": "github"
       },
       "original": {
@@ -190,11 +190,11 @@
     "oh-my-zsh": {
       "flake": false,
       "locked": {
-        "lastModified": 1798541769,
-        "narHash": "sha256-X9MNzBtYbhCAg3lUoff66ap1YyoRtbQdDwD+rG1+6+Y=",
+        "lastModified": 1798709140,
+        "narHash": "sha256-/cXvxpP7jo3kTmuw9rfnu6w/B4TmXTifFIXwe3Raigo=",
         "owner": "ohmyzsh",
         "repo": "ohmyzsh",
-        "rev": "fb8eb6ccb610ea99351a3c8bb76d147f2571fd02",
+        "rev": "632ed7fc4db05c69070e0aae261a16c0401ce89a",
         "type": "github"
       },
       "original": {
